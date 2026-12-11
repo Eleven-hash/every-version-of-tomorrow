@@ -1,0 +1,178 @@
+import { useMemo, useRef } from 'react';
+import { Canvas, useFrame } from '@react-three/fiber';
+import { Float } from '@react-three/drei';
+import * as THREE from 'three';
+
+function CosmicParticles({ count = 380 }: { count?: number }) {
+  const pointsRef = useRef<THREE.Points>(null);
+
+  const [positions, colors] = useMemo(() => {
+    const pos = new Float32Array(count * 3);
+    const col = new Float32Array(count * 3);
+    const wine = new THREE.Color('#641C35');
+    const champagne = new THREE.Color('#D2B58C');
+    const rose = new THREE.Color('#956071');
+
+    for (let i = 0; i < count; i++) {
+      const r = 3.5 + Math.random() * 11;
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos(2 * Math.random() - 1);
+
+      pos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+      pos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta) * 0.7;
+      pos[i * 3 + 2] = r * Math.cos(phi);
+
+      const c = i % 3 === 0 ? wine : i % 3 === 1 ? champagne : rose;
+      col[i * 3] = c.r;
+      col[i * 3 + 1] = c.g;
+      col[i * 3 + 2] = c.b;
+    }
+    return [pos, col];
+  }, [count]);
+
+  useFrame((state, delta) => {
+    if (!pointsRef.current) return;
+    pointsRef.current.rotation.y += delta * 0.025;
+    pointsRef.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.12) * 0.06;
+  });
+
+  return (
+    <points ref={pointsRef}>
+      <bufferGeometry>
+        <bufferAttribute attach="attributes-position" count={count} array={positions} itemSize={3} />
+        <bufferAttribute attach="attributes-color" count={count} array={colors} itemSize={3} />
+      </bufferGeometry>
+      <pointsMaterial
+        size={0.048}
+        vertexColors
+        transparent
+        opacity={0.78}
+        sizeAttenuation
+        depthWrite={false}
+      />
+    </points>
+  );
+}
+
+function SculptureCenterpiece({ reducedMotion }: { reducedMotion: boolean }) {
+  const groupRef = useRef<THREE.Group>(null);
+  const ring1Ref = useRef<THREE.Mesh>(null);
+  const ring2Ref = useRef<THREE.Mesh>(null);
+  const ring3Ref = useRef<THREE.Mesh>(null);
+
+  useFrame((state, delta) => {
+    if (reducedMotion) return;
+    const t = state.clock.elapsedTime;
+    if (groupRef.current) {
+      groupRef.current.rotation.y += delta * 0.14;
+      groupRef.current.position.x = THREE.MathUtils.lerp(
+        groupRef.current.position.x,
+        state.pointer.x * 0.25,
+        0.04
+      );
+      groupRef.current.position.y = THREE.MathUtils.lerp(
+        groupRef.current.position.y,
+        state.pointer.y * 0.18,
+        0.04
+      );
+    }
+    if (ring1Ref.current) {
+      ring1Ref.current.rotation.x = t * 0.22;
+      ring1Ref.current.rotation.y = t * 0.14;
+    }
+    if (ring2Ref.current) {
+      ring2Ref.current.rotation.y = -t * 0.18;
+      ring2Ref.current.rotation.z = t * 0.12;
+    }
+    if (ring3Ref.current) {
+      ring3Ref.current.rotation.x = -t * 0.12;
+      ring3Ref.current.rotation.z = -t * 0.2;
+    }
+  });
+
+  return (
+    <Float speed={reducedMotion ? 0 : 1.4} rotationIntensity={0.2} floatIntensity={0.35}>
+      <group ref={groupRef}>
+        <mesh>
+          <icosahedronGeometry args={[0.92, 1]} />
+          <meshPhysicalMaterial
+            color="#30101D"
+            emissive="#4A1026"
+            emissiveIntensity={0.55}
+            roughness={0.14}
+            metalness={0.42}
+            clearcoat={1}
+            clearcoatRoughness={0.08}
+          />
+        </mesh>
+
+        <mesh scale={1.06}>
+          <icosahedronGeometry args={[0.92, 1]} />
+          <meshBasicMaterial color="#D2B58C" wireframe transparent opacity={0.26} />
+        </mesh>
+
+        <mesh ref={ring1Ref} rotation={[Math.PI / 3, 0.2, 0]}>
+          <torusGeometry args={[1.65, 0.015, 16, 120]} />
+          <meshStandardMaterial color="#D2B58C" metalness={0.9} roughness={0.2} />
+        </mesh>
+
+        <mesh ref={ring2Ref} rotation={[-Math.PI / 4, 0.6, 0]}>
+          <torusGeometry args={[2.05, 0.011, 16, 120]} />
+          <meshStandardMaterial color="#641C35" metalness={0.85} roughness={0.25} />
+        </mesh>
+
+        <mesh ref={ring3Ref} rotation={[0.4, -Math.PI / 3, 0.3]}>
+          <torusGeometry args={[2.45, 0.009, 16, 120]} />
+          <meshStandardMaterial color="#956071" metalness={0.75} roughness={0.3} transparent opacity={0.55} />
+        </mesh>
+      </group>
+    </Float>
+  );
+}
+
+function CameraRig({ reducedMotion }: { reducedMotion: boolean }) {
+  useFrame((state) => {
+    if (reducedMotion) return;
+    const t = state.clock.elapsedTime;
+    state.camera.position.x = THREE.MathUtils.lerp(
+      state.camera.position.x,
+      state.pointer.x * 0.45 + Math.sin(t * 0.15) * 0.18,
+      0.03
+    );
+    state.camera.position.y = THREE.MathUtils.lerp(
+      state.camera.position.y,
+      state.pointer.y * 0.3 + Math.cos(t * 0.12) * 0.12,
+      0.03
+    );
+    state.camera.lookAt(0, 0, 0);
+  });
+  return null;
+}
+
+export function OpeningScene3D({
+  isMobile,
+  reducedMotion,
+}: {
+  isMobile: boolean;
+  reducedMotion: boolean;
+}) {
+  return (
+    <Canvas
+      dpr={isMobile ? [1, 1.25] : [1, 1.75]}
+      frameloop={reducedMotion ? 'demand' : 'always'}
+      camera={{ position: [0, 0, 6.2], fov: 42 }}
+      gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
+    >
+      <color attach="background" args={['#090609']} />
+      <fog attach="fog" args={['#090609', 5, 16]} />
+      <ambientLight intensity={0.42} color="#956071" />
+      <pointLight position={[4, 3, 4]} intensity={24} color="#D2B58C" distance={14} decay={2} />
+      <pointLight position={[-4, -2, 3]} intensity={22} color="#641C35" distance={13} decay={2} />
+      <pointLight position={[0, 4, -3]} intensity={14} color="#4A1026" distance={14} decay={2} />
+
+      <SculptureCenterpiece reducedMotion={reducedMotion} />
+      <CosmicParticles count={isMobile ? 160 : 380} />
+      <CameraRig reducedMotion={reducedMotion} />
+    </Canvas>
+  );
+}
