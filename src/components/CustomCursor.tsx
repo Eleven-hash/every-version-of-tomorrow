@@ -95,9 +95,9 @@ export function CustomCursor({ disabled = false }: CustomCursorProps) {
         style={{
           width: 340,
           height: 340,
-          opacity: visible ? 0.2 : 0,
+          opacity: visible ? 0.16 : 0,
           background:
-            'radial-gradient(circle, rgba(100,28,53,0.42) 0%, rgba(210,181,140,0.12) 42%, transparent 72%)',
+            'radial-gradient(circle, color-mix(in srgb, var(--theme-champagne) 36%, transparent) 0%, color-mix(in srgb, var(--theme-wine-burgundy) 14%, transparent) 42%, transparent 72%)',
         }}
       />
 

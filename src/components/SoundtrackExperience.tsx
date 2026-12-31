@@ -10,7 +10,7 @@ import {
   Volume2,
   VolumeX,
 } from 'lucide-react';
-import type { SongItem } from '../data/experienceData';
+import type { SongItem } from '../profiles/types';
 import type { AudioState } from '../hooks/useAudioController';
 import type { PlaylistPlayerState } from '../hooks/usePlaylistPlayer';
 
@@ -20,6 +20,7 @@ interface SoundtrackExperienceProps {
     togglePlay: () => void;
     toggleMute: () => void;
   };
+  hasBackgroundAudio?: boolean;
   playlist: PlaylistPlayerState & {
     selectTrack: (song: SongItem) => Promise<void>;
     togglePlayPause: () => Promise<void>;
@@ -56,6 +57,7 @@ const WAVE_BARS = [
 export function SoundtrackExperience({
   songs,
   audio,
+  hasBackgroundAudio = true,
   playlist,
   reducedMotion,
   showSongForm,
@@ -101,8 +103,9 @@ export function SoundtrackExperience({
 
   return (
     <div className="mt-10 space-y-8">
-      {/* Independent Background Music Pill */}
-      <div className="glass-panel rounded-2xl px-5 py-3.5 border border-[#641C35]/45 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      {/* Independent Background Music Pill (hidden when no background track is supplied) */}
+      {hasBackgroundAudio && (
+        <div className="glass-panel rounded-2xl px-5 py-3.5 border border-[#641C35]/45 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <div
             className={`h-9 w-9 rounded-full border border-[#D2B58C]/45 bg-[#4A1026] flex items-center justify-center shrink-0 ${
@@ -141,6 +144,7 @@ export function SoundtrackExperience({
           </button>
         </div>
       </div>
+      )}
 
       {/* Main Burgundy Vinyl Turntable Stage */}
       <div className="relative rounded-3xl border border-[#641C35]/60 bg-gradient-to-br from-[#30101D]/70 via-[#1A0A11]/95 to-[#090609] p-6 sm:p-10 shadow-[0_28px_90px_rgba(9,6,9,0.95)] overflow-hidden">

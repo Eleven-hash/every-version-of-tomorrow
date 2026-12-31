@@ -1,0 +1,191 @@
+import type { BirthdayProfile } from './types';
+
+export const nithyaProfile: BirthdayProfile = {
+  id: 'nithya',
+  siteTitle: 'Every Version of Tomorrow',
+  recipient: {
+    name: 'Nithya',
+    pronouns: 'she/her',
+    birthdayDate: "New Year's Eve",
+  },
+  theme: {
+    nearBlack: '#050506',
+    blackCherry: '#0B0B0D',
+    darkWine: '#141418',
+    deepBurgundy: '#1E1E24',
+    wineBurgundy: '#2E2E38',
+    mutedRose: '#8E929B',
+    champagne: '#E2E4E9',
+    ivory: '#F5F5F7',
+  },
+  monochromePhotos: false,
+  audio: {
+    backgroundTrackUrl: '/audio/background.mp3',
+    autoplayOnEnter: false,
+  },
+  opening: {
+    eyebrow: "New Year's Eve · A Birthday Tribute to Nithya",
+    headline: 'Every Version',
+    highlightedName: 'of Tomorrow',
+    subheadline:
+      'One year quietly closes, another begins—and both feel worth keeping because you are in them, Nithya.',
+    enterLabel: 'Enter',
+    photo: {
+      id: 'nithya-01',
+      src: '/birthdays/nithya/nithya-01.jpeg',
+      alt: 'Nithya standing in a white dress in front of carved temple panels and hanging lamps',
+      frameStyle: 'editorial',
+    },
+  },
+  story: {
+    chapterTitle: 'How We Became Friends',
+    chapterSubtitle: 'Quiet Halls, Endless Calls',
+    heading: 'We shared college,',
+    highlightedHeading: 'yet barely spoke there.',
+    lines: [
+      'In person, around campus, we stayed mostly quiet around each other—two people crossing the same days without really talking.',
+      'It was only after college ended that the calls began. One conversation stretched into hours, and then into another.',
+      'For almost three years now, those calls have been a near-daily part of life—talking through college memories, how the day went, and whatever else was sitting on our minds.',
+      'Neither of us saw it coming back then. The quietest acquaintance became the person I talk to the most.',
+    ],
+    tags: [
+      'Same College',
+      'After-College Calls',
+      'Hours on the Phone',
+      'Almost Three Years',
+    ],
+    photo: {
+      id: 'nithya-02',
+      src: '/birthdays/nithya/nithya-02.jpeg',
+      alt: 'Nithya outdoors by yellow roadside flowers in her college uniform',
+      frameStyle: 'editorial',
+    },
+  },
+  filmsAndSeries: {
+    chapterTitle: 'Films and Series',
+    chapterSubtitle: 'Stories Shared',
+    heading: 'Hours spent talking',
+    highlightedHeading: 'about screens and stories.',
+    paragraphs: [
+      'Part of how we grew so close was simply talking about what we were watching—trading thoughts on episodes, endings, and scenes that lingered.',
+      'You have always been especially drawn to series, along with films—whether it is the slow tension of horror or the sprawling worlds of the Marvel Cinematic Universe.',
+    ],
+    threads: ['Series', 'Cinema', 'Horror Films', 'Marvel Cinematic Universe'],
+  },
+  bleach: {
+    chapterTitle: 'Bleach',
+    chapterSubtitle: 'A Shared World',
+    heading: 'Something I passed to you,',
+    highlightedHeading: 'and you made your own.',
+    paragraphs: [
+      'I introduced you to Bleach, wondering if you would stick with it. You watched it—and became a real fan.',
+      'Now it sits quietly as one of those things that belongs to both of us, a story we can always circle back to.',
+    ],
+  },
+  goaMemory: {
+    chapterTitle: 'Goa Memory',
+    chapterSubtitle: 'Old Streets & Late Rides',
+    heading: 'Late rides,',
+    highlightedHeading: 'and Old Goa.',
+    paragraphs: [
+      'Some trips stay with you not because everything was planned, but because of how easy the hours felt.',
+      'Late rides through the night, wandering Old Goa together, and the simple fun of sharing that time side by side—those are the parts I still smile about.',
+    ],
+    highlights: ['Late Rides', 'Exploring Old Goa', 'Time Shared Together'],
+    // Add confirmed Goa photos here later: photos: [{ id: 'goa-1', src: '/birthdays/nithya/goa-01.jpg', alt: '...' }]
+  },
+  gallery: {
+    chapterTitle: "Nithya's Photos",
+    chapterSubtitle: 'In Monochrome',
+    heading: 'Frames of',
+    highlightedHeading: 'Nithya.',
+    helperText: 'Select any frame to view',
+    items: [
+      {
+        id: 'nithya-03',
+        src: '/birthdays/nithya/nithya-03.jpeg',
+        alt: 'Nithya smiling at a café table with a coffee doodle on the wall behind her',
+        caption: '01 · At the table',
+        frameStyle: 'editorial',
+      },
+      {
+        id: 'nithya-04',
+        src: '/birthdays/nithya/nithya-04.jpeg',
+        alt: 'Nithya seated on a decorated swing in a white and blue saree',
+        caption: '02 · In motion',
+        frameStyle: 'polaroid',
+      },
+      {
+        id: 'nithya-05',
+        src: '/birthdays/nithya/nithya-05.jpeg',
+        alt: 'Nithya in a white dress holding a flower beside dark pillars',
+        caption: '03 · Stillness',
+        frameStyle: 'float',
+      },
+      {
+        id: 'nithya-06',
+        src: '/birthdays/nithya/nithya-06.jpeg',
+        alt: 'Close portrait of Nithya smiling in an embroidered blouse',
+        caption: '04 · Warmth',
+        frameStyle: 'editorial',
+      },
+      {
+        id: 'nithya-07',
+        src: '/birthdays/nithya/nithya-07.jpeg',
+        alt: 'Nithya standing among garden blossoms in a dark top',
+        caption: '05 · Quiet afternoon',
+        frameStyle: 'float',
+      },
+      {
+        id: 'nithya-08',
+        src: '/birthdays/nithya/nithya-08.jpeg',
+        alt: 'Candid outdoor portrait of Nithya in a striped shirt',
+        caption: '06 · Unscripted',
+        frameStyle: 'polaroid',
+      },
+    ],
+  },
+  finalLetter: {
+    chapterTitle: 'For You',
+    chapterSubtitle: 'What You Mean to Me',
+    envelopePrompt: 'A letter, only for you.',
+    envelopeSubprompt: 'Tap to open.',
+    envelopeBadge: 'For Nithya',
+    heading: 'Nithya,',
+    highlightPrefix: 'Among all the people I call friends, you are my number-one girl.',
+    hideReplay: true,
+    paragraphs: [
+      'You have become one of the most precious people in my life.',
+      "You are someone I can bring every part of myself to—the happy parts, the difficult parts, and the things I can't quite explain yet. With you, I feel understood and a little less alone in the world.",
+      'I admire you, adore you, and feel genuinely lucky that I get to know you as closely as I do.',
+      'Among all the people I call friends, you are my number-one girl.',
+      'I hope you know how deeply cherished you are—not only on your birthday, but in all the ordinary days around it.',
+    ],
+  },
+  futureHopes: {
+    chapterTitle: 'Things I Hope We Do',
+    chapterSubtitle: 'Unwritten Firsts',
+    heading: 'Still waiting',
+    highlightedHeading: 'to happen.',
+    intro:
+      'There are still so many firsts I’d love to share with you—nothing promised or rushed, just things I hope we get to do together:',
+    ideas: [
+      'Our first film together',
+      'Going for a swim',
+      'Taking a trip with nowhere to rush back to',
+      'Exploring somewhere new side by side',
+      'All the little adventures we haven’t thought of yet',
+    ],
+    closing: 'No grand plan required. Just you, me, and another story to keep.',
+  },
+  closingWish: {
+    chapterTitle: 'Year Turning',
+    chapterSubtitle: "New Year's Eve",
+    eyebrow: 'As One Year Ends and Another Begins',
+    headline: 'Every Version of Tomorrow',
+    finalLine:
+      'Happy birthday, Nithya. You’ll always be my number-one girl—and, unfairly, still the one who can make me smile just by saying hello.',
+    replayLabel: 'Return to Opening',
+  },
+};
+

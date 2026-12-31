@@ -16,39 +16,46 @@
   --font-editorial: "Manrope", "Inter", system-ui, sans-serif;
 }
 
+:root {
+  --theme-near-black: #090609;
+  --theme-black-cherry: #1A0A11;
+  --theme-dark-wine: #30101D;
+  --theme-deep-burgundy: #4A1026;
+  --theme-wine-burgundy: #641C35;
+  --theme-muted-rose: #956071;
+  --theme-champagne: #D2B58C;
+  --theme-ivory: #EAE0D8;
+}
+
 @layer base {
   html {
-    background-color: #090609;
-    color: #EAE0D8;
+    background-color: var(--theme-near-black);
+    color: var(--theme-ivory);
     font-family: var(--font-sans);
     scroll-behavior: auto;
     overflow-x: clip;
   }
 
   body {
-    background-color: #090609;
-    color: #EAE0D8;
+    background-color: var(--theme-near-black);
+    color: var(--theme-ivory);
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     -webkit-tap-highlight-color: transparent;
   }
 
-  ::-webkit-scrollbar {
-    width: 6px;
-  }
-
   ::-webkit-scrollbar-track {
-    background: #090609;
+    background: var(--theme-near-black);
   }
 
   ::-webkit-scrollbar-thumb {
-    background: rgba(100, 28, 53, 0.55);
+    background: color-mix(in srgb, var(--theme-wine-burgundy) 60%, transparent);
     border-radius: 9999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(210, 181, 140, 0.55);
+    background: color-mix(in srgb, var(--theme-champagne) 60%, transparent);
   }
 }
 
@@ -99,16 +106,26 @@
   }
 }
 
-/* Luxury Burgundy Editorial Glass */
+/* Luxury Editorial Glass */
 .glass-panel {
-  background: linear-gradient(140deg, rgba(48, 16, 29, 0.55), rgba(26, 10, 17, 0.84));
+  background: linear-gradient(
+    140deg,
+    color-mix(in srgb, var(--theme-dark-wine) 58%, transparent),
+    color-mix(in srgb, var(--theme-black-cherry) 86%, transparent)
+  );
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(149, 96, 113, 0.22);
+  border: 1px solid color-mix(in srgb, var(--theme-muted-rose) 24%, transparent);
 }
 
 .burgundy-line {
-  background: linear-gradient(90deg, transparent, rgba(210, 181, 140, 0.55), rgba(100, 28, 53, 0.8), transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--theme-champagne) 55%, transparent),
+    color-mix(in srgb, var(--theme-wine-burgundy) 80%, transparent),
+    transparent
+  );
 }
 
 /* Fluid responsive editorial typography (320px -> 1920px) */

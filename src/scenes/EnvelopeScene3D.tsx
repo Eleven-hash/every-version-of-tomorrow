@@ -3,7 +3,17 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import { Float } from '@react-three/drei';
 import * as THREE from 'three';
 
-function EnvelopeMesh({ isOpen, reducedMotion }: { isOpen: boolean; reducedMotion: boolean }) {
+import type { ThemePalette } from '../profiles/types';
+
+function EnvelopeMesh({
+  isOpen,
+  reducedMotion,
+  theme,
+}: {
+  isOpen: boolean;
+  reducedMotion: boolean;
+  theme?: ThemePalette;
+}) {
   const groupRef = useRef<THREE.Group>(null);
   const flapRef = useRef<THREE.Group>(null);
   const letterRef = useRef<THREE.Mesh>(null);
@@ -65,34 +75,34 @@ function EnvelopeMesh({ isOpen, reducedMotion }: { isOpen: boolean; reducedMotio
   return (
     <Float speed={reducedMotion ? 0 : 1.1} rotationIntensity={0.08} floatIntensity={0.18}>
       <group ref={groupRef} position={[0, -0.2, 0]}>
-        {/* Back wall — Black Cherry */}
+        {/* Back wall */}
         <mesh position={[0, 0, -0.04]}>
           <boxGeometry args={[3.7, 2.35, 0.04]} />
-          <meshStandardMaterial color="#1A0A11" roughness={0.75} metalness={0.14} />
+          <meshStandardMaterial color={theme?.blackCherry || '#1A0A11'} roughness={0.75} metalness={0.14} />
         </mesh>
 
-        {/* Inner Wine Burgundy lining */}
+        {/* Inner lining */}
         <mesh position={[0, 0.02, -0.015]}>
           <planeGeometry args={[3.58, 2.25]} />
-          <meshStandardMaterial color="#641C35" roughness={0.82} />
+          <meshStandardMaterial color={theme?.wineBurgundy || '#641C35'} roughness={0.82} />
         </mesh>
 
-        {/* Warm Ivory letter card */}
+        {/* Letter card */}
         <mesh ref={letterRef} position={[0, 0.02, 0.01]}>
           <boxGeometry args={[3.25, 2.05, 0.02]} />
-          <meshStandardMaterial color="#EAE0D8" roughness={0.85} metalness={0.02} />
+          <meshStandardMaterial color={theme?.ivory || '#EAE0D8'} roughness={0.85} metalness={0.02} />
         </mesh>
 
-        {/* Front pocket — Deep Burgundy */}
+        {/* Front pocket */}
         <mesh position={[0, -0.18, 0.05]}>
           <boxGeometry args={[3.7, 1.98, 0.03]} />
-          <meshStandardMaterial color="#30101D" roughness={0.68} metalness={0.18} />
+          <meshStandardMaterial color={theme?.darkWine || '#30101D'} roughness={0.68} metalness={0.18} />
         </mesh>
 
-        {/* Champagne trim line */}
+        {/* Trim line */}
         <mesh position={[0, 0.8, 0.068]}>
           <boxGeometry args={[3.66, 0.018, 0.005]} />
-          <meshStandardMaterial color="#D2B58C" metalness={0.85} roughness={0.25} />
+          <meshStandardMaterial color={theme?.champagne || '#D2B58C'} metalness={0.85} roughness={0.25} />
         </mesh>
 
         {/* Hinged top flap */}
@@ -100,17 +110,17 @@ function EnvelopeMesh({ isOpen, reducedMotion }: { isOpen: boolean; reducedMotio
           <mesh>
             <shapeGeometry args={[flapShape]} />
             <meshStandardMaterial
-              color="#4A1026"
+              color={theme?.deepBurgundy || '#4A1026'}
               roughness={0.65}
               metalness={0.2}
               side={THREE.DoubleSide}
             />
           </mesh>
 
-          {/* Champagne wax seal */}
+          {/* Wax seal */}
           <mesh ref={sealRef} position={[0, -1.08, 0.03]} rotation={[Math.PI / 2, 0, 0]}>
             <cylinderGeometry args={[0.24, 0.24, 0.035, 32]} />
-            <meshStandardMaterial color="#D2B58C" metalness={0.82} roughness={0.24} />
+            <meshStandardMaterial color={theme?.champagne || '#D2B58C'} metalness={0.82} roughness={0.24} />
           </mesh>
         </group>
       </group>
@@ -121,9 +131,11 @@ function EnvelopeMesh({ isOpen, reducedMotion }: { isOpen: boolean; reducedMotio
 export function EnvelopeScene3D({
   isOpen,
   reducedMotion,
+  theme,
 }: {
   isOpen: boolean;
   reducedMotion: boolean;
+  theme?: ThemePalette;
 }) {
   return (
     <Canvas
@@ -132,10 +144,10 @@ export function EnvelopeScene3D({
       camera={{ position: [0, 0.2, 5.2], fov: 40 }}
       gl={{ antialias: true, alpha: true }}
     >
-      <ambientLight intensity={0.55} color="#EAE0D8" />
-      <spotLight position={[3, 4, 5]} intensity={35} angle={0.5} penumbra={0.8} color="#D2B58C" />
-      <pointLight position={[-3, -2, 4]} intensity={20} color="#641C35" />
-      <EnvelopeMesh isOpen={isOpen} reducedMotion={reducedMotion} />
+      <ambientLight intensity={0.55} color={theme?.ivory || '#EAE0D8'} />
+      <spotLight position={[3, 4, 5]} intensity={35} angle={0.5} penumbra={0.8} color={theme?.champagne || '#D2B58C'} />
+      <pointLight position={[-3, -2, 4]} intensity={20} color={theme?.wineBurgundy || '#641C35'} />
+      <EnvelopeMesh isOpen={isOpen} reducedMotion={reducedMotion} theme={theme} />
     </Canvas>
   );
 }

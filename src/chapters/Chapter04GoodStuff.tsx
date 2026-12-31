@@ -1,27 +1,6 @@
 import { useState } from 'react';
-import {
-  Car,
-  Disc3,
-  ExternalLink,
-  Film,
-  Gamepad2,
-  Pause,
-  Play,
-  Plus,
-  RotateCcw,
-  Volume2,
-  VolumeX,
-  Wine,
-} from 'lucide-react';
-import {
-  DRINKS_CORNER,
-  GAMING_CARDS,
-  INITIAL_MOVIES,
-  INITIAL_SONGS,
-  MUSTANG_SHOWCASE,
-  type MovieItem,
-  type SongItem,
-} from '../data/experienceData';
+import { Car, Disc3, Film, Gamepad2, Plus, RotateCcw, Wine } from 'lucide-react';
+import type { BirthdayProfile, MovieItem, SongItem } from '../profiles/types';
 import type { AudioState } from '../hooks/useAudioController';
 import type { PlaylistPlayerState } from '../hooks/usePlaylistPlayer';
 import { WebGLCanvasWrapper } from '../components/WebGLCanvasWrapper';
@@ -29,12 +8,14 @@ import { ChapterAtmosphere3D, type AtmosphereVariant } from '../scenes/ChapterAt
 import { TiltCard } from '../components/TiltCard';
 import { SoundtrackExperience } from '../components/SoundtrackExperience';
 
-type TabKey = 'mustang' | 'cinema' | 'gaming' | 'drinks' | 'soundtrack';
-
-const MOVIES_KEY = 'evot_movies_v2';
-const SONGS_KEY = 'evot_songs_v2';
+type TabKey = 'soundtrack' | 'drinks' | 'mustang' | 'cinema' | 'gaming';
 
 interface Chapter04GoodStuffProps {
+  id: string;
+  chapterNumber: string;
+  profileId: string;
+  data: NonNullable<BirthdayProfile['interests']>;
+  hasAudio: boolean;
   hasWebGL: boolean;
   isMobile: boolean;
   reducedMotion: boolean;
@@ -49,46 +30,59 @@ interface Chapter04GoodStuffProps {
   };
 }
 
-function formatSec(sec: number): string {
-  if (!Number.isFinite(sec) || sec <= 0) return '0:00';
-  const m = Math.floor(sec / 60);
-  const s = Math.floor(sec % 60);
-  return `${m}:${s.toString().padStart(2, '0')}`;
-}
-
 export function Chapter04GoodStuff({
+  id,
+  chapterNumber,
+  profileId,
+  data,
+  hasAudio,
   hasWebGL,
   isMobile,
   reducedMotion,
   audio,
   playlist,
 }: Chapter04GoodStuffProps) {
-  const [activeTab, setActiveTab] = useState<TabKey>('soundtrack');
+  const availableTabs: { key: TabKey; label: string; icon: typeof Car }[] = [];
+  if (data.songs && data.songs.length > 0)
+    availableTabs.push({ key: 'soundtrack', label: 'Soundtrack 🎧🎶', icon: Disc3 });
+  if (data.drinks && data.drinks.length > 0)
+    availableTabs.push({ key: 'drinks', label: 'Drinks 🥂🍑', icon: Wine });
+  if (data.cars && data.cars.length > 0)
+    availableTabs.push({ key: 'mustang', label: 'Mustang 🏎️🔥', icon: Car });
+  if (data.movies && data.movies.length > 0)
+    availableTabs.push({ key: 'cinema', label: 'Cinema 🎬🍿', icon: Film });
+  if (data.games && data.games.length > 0)
+    availableTabs.push({ key: 'gaming', label: 'Gaming 🎮🕹️', icon: Gamepad2 });
+
+  const [activeTab, setActiveTab] = useState<TabKey>(availableTabs[0]?.key || 'soundtrack');
   const [carMode, setCarMode] = useState<'red' | 'black'>('red');
   const [missingDrinkImg, setMissingDrinkImg] = useState<Record<string, boolean>>({});
 
-  // Editable movies
+  const moviesKey = `evot_movies_${profileId}_v1`;
+  const songsKey = `evot_songs_${profileId}_v1`;
+
   const [movies, setMovies] = useState<MovieItem[]>(() => {
+    const initial = data.movies || [];
     try {
-      const saved = localStorage.getItem(MOVIES_KEY);
-      return saved ? (JSON.parse(saved) as MovieItem[]) : INITIAL_MOVIES;
+      const saved = localStorage.getItem(moviesKey);
+      return saved ? (JSON.parse(saved) as MovieItem[]) : initial;
     } catch {
-      return INITIAL_MOVIES;
+      return initial;
     }
   });
   const [showMovieForm, setShowMovieForm] = useState(false);
   const [mTitle, setMTitle] = useState('');
-  const [mLang, setMLang] = useState('Malayalam');
+  const [mLang, setMLang] = useState('');
   const [mGenre, setMGenre] = useState('');
   const [mNote, setMNote] = useState('');
 
-  // Editable songs
   const [songs, setSongs] = useState<SongItem[]>(() => {
+    const initial = data.songs || [];
     try {
-      const saved = localStorage.getItem(SONGS_KEY);
-      return saved ? (JSON.parse(saved) as SongItem[]) : INITIAL_SONGS;
+      const saved = localStorage.getItem(songsKey);
+      return saved ? (JSON.parse(saved) as SongItem[]) : initial;
     } catch {
-      return INITIAL_SONGS;
+      return initial;
     }
   });
   const [showSongForm, setShowSongForm] = useState(false);
@@ -98,7 +92,10 @@ export function Chapter04GoodStuff({
   const [sSpotify, setSSpotify] = useState('');
   const [sYoutube, setSYoutube] = useState('');
 
-  const activeCar = MUSTANG_SHOWCASE.find((c) => c.mode === carMode) || MUSTANG_SHOWCASE[0];
+  if (availableTabs.length === 0) return null;
+
+  const activeCar =
+    data.cars?.find((c) => c.mode === carMode) || data.cars?.[0];
 
   const atmosphereVariant: AtmosphereVariant =
     activeTab === 'mustang'
@@ -118,18 +115,19 @@ export function Chapter04GoodStuff({
         id: `mov-${Date.now()}`,
         title: mTitle.trim(),
         language: mLang.trim() || 'Cinema',
-        genre: mGenre.trim() || 'Dark / Psychological',
+        genre: mGenre.trim() || 'Pick',
         personalNote: mNote.trim() || 'Added to the list.',
         watchStatus: 'On the list',
       },
     ];
     setMovies(next);
     try {
-      localStorage.setItem(MOVIES_KEY, JSON.stringify(next));
+      localStorage.setItem(moviesKey, JSON.stringify(next));
     } catch {
       // ignore
     }
     setMTitle('');
+    setMLang('');
     setMGenre('');
     setMNote('');
     setShowMovieForm(false);
@@ -144,14 +142,14 @@ export function Chapter04GoodStuff({
         id: `song-${Date.now()}`,
         title: sTitle.trim(),
         artist: sArtist.trim() || 'Artist',
-        albumOrFilm: sFilm.trim() || 'Evergreen Malayalam',
+        albumOrFilm: sFilm.trim() || 'Track',
         spotifyUrl: sSpotify.trim(),
         youtubeUrl: sYoutube.trim(),
       },
     ];
     setSongs(next);
     try {
-      localStorage.setItem(SONGS_KEY, JSON.stringify(next));
+      localStorage.setItem(songsKey, JSON.stringify(next));
     } catch {
       // ignore
     }
@@ -163,17 +161,9 @@ export function Chapter04GoodStuff({
     setShowSongForm(false);
   };
 
-  const tabs: { key: TabKey; label: string; icon: typeof Car }[] = [
-    { key: 'soundtrack', label: 'Soundtrack 🎧🎶', icon: Disc3 },
-    { key: 'drinks', label: 'Drinks 🥂🍑', icon: Wine },
-    { key: 'mustang', label: 'Mustang 🏎️🔥', icon: Car },
-    { key: 'cinema', label: 'Cinema 🎬🍿', icon: Film },
-    { key: 'gaming', label: 'Gaming 🎮🕹️', icon: Gamepad2 },
-  ];
-
   return (
     <section
-      id="chapter-04"
+      id={id}
       className="relative w-full py-20 sm:py-28 px-6 sm:px-10 bg-[#090609] overflow-hidden"
     >
       <WebGLCanvasWrapper
@@ -197,25 +187,22 @@ export function Chapter04GoodStuff({
 
       <div className="relative z-10 max-w-6xl mx-auto">
         <div className="flex items-center gap-4 text-xs tracking-[0.28em] uppercase text-[#D2B58C]">
-          <span>Chapter 04</span>
+          <span>Chapter {chapterNumber}</span>
           <span className="h-px w-12 bg-[#641C35]" />
-          <span>The Good Stuff</span>
+          <span>{data.chapterTitle}</span>
         </div>
 
         <div className="mt-5 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div>
             <h2 className="font-serif text-4xl sm:text-6xl text-[#EAE0D8] leading-[1.06]">
-              Everything she’s
-              <span className="italic text-[#D2B58C]"> into.</span>
+              {data.heading}
+              <span className="italic text-[#D2B58C]"> {data.highlightedHeading}</span>
             </h2>
-            <p className="mt-2 text-sm text-[#956071]">
-              Mustangs 🏎️, dark cinema 🎬, late-night games 🎮, favourite pours 🥂, chocolate 🍫🤎 &amp; evergreen tracks 🎶.
-            </p>
+            <p className="mt-2 text-sm text-[#956071]">{data.summary}</p>
           </div>
 
-          {/* Interactive Subsection Switcher */}
           <div className="flex flex-wrap gap-2">
-            {tabs.map((tab) => {
+            {availableTabs.map((tab) => {
               const Icon = tab.icon;
               const active = activeTab === tab.key;
               return (
@@ -237,8 +224,7 @@ export function Chapter04GoodStuff({
           </div>
         </div>
 
-        {/* TAB 1: MUSTANG */}
-        {activeTab === 'mustang' && (
+        {activeTab === 'mustang' && activeCar && (
           <div className="mt-10">
             <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
               <div>
@@ -297,13 +283,12 @@ export function Chapter04GoodStuff({
           </div>
         )}
 
-        {/* TAB 2: CINEMA */}
-        {activeTab === 'cinema' && (
+        {activeTab === 'cinema' && data.movies && (
           <div className="mt-10 space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-4">
-              <p className="text-sm text-[#EAE0D8]/80 max-w-2xl">
-                Horror movies, dark cinema, psychological stories, anime, web series, and movie recommendations.
-              </p>
+              {data.cinemaDescription && (
+                <p className="text-sm text-[#EAE0D8]/80 max-w-2xl">{data.cinemaDescription}</p>
+              )}
               <div className="flex items-center gap-2">
                 <button
                   type="button"
@@ -313,12 +298,12 @@ export function Chapter04GoodStuff({
                   <Plus className="w-3.5 h-3.5 text-[#D2B58C]" />
                   <span>Add Recommendation</span>
                 </button>
-                {movies.length > INITIAL_MOVIES.length && (
+                {movies.length > data.movies.length && (
                   <button
                     type="button"
                     onClick={() => {
-                      setMovies(INITIAL_MOVIES);
-                      localStorage.removeItem(MOVIES_KEY);
+                      setMovies(data.movies || []);
+                      localStorage.removeItem(moviesKey);
                     }}
                     className="rounded-full border border-[#956071]/30 p-2 text-[#956071] hover:text-[#EAE0D8]"
                     aria-label="Reset movies"
@@ -392,10 +377,9 @@ export function Chapter04GoodStuff({
           </div>
         )}
 
-        {/* TAB 3: GAMING */}
-        {activeTab === 'gaming' && (
+        {activeTab === 'gaming' && data.games && (
           <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
-            {GAMING_CARDS.map((game) => (
+            {data.games.map((game) => (
               <TiltCard
                 key={game.id}
                 className="glass-panel rounded-2xl p-6 border border-[#641C35]/40 hover:border-[#D2B58C]/55 flex flex-col justify-between min-h-[220px]"
@@ -420,10 +404,15 @@ export function Chapter04GoodStuff({
           </div>
         )}
 
-        {/* TAB 4: DRINKS */}
-        {activeTab === 'drinks' && (
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto">
-            {DRINKS_CORNER.map((drink) => {
+        {activeTab === 'drinks' && data.drinks && (
+          <div
+            className={`mt-10 grid grid-cols-1 ${
+              data.drinks.length === 2
+                ? 'md:grid-cols-2 max-w-3xl mx-auto gap-8'
+                : 'md:grid-cols-3 gap-6'
+            }`}
+          >
+            {data.drinks.map((drink) => {
               const isMissing = !drink.imagePath || missingDrinkImg[drink.id];
               return (
                 <TiltCard
@@ -456,9 +445,6 @@ export function Chapter04GoodStuff({
                         >
                           <Wine className="w-6 h-6 text-[#D2B58C]" />
                         </div>
-                        <p className="text-[10px] tracking-[0.22em] uppercase text-[#D2B58C]">
-                          Authentic Bottle Slot
-                        </p>
                         <p className="text-xs text-[#EAE0D8]/70 mt-2 leading-relaxed">
                           {drink.placeholderNote}
                         </p>
@@ -481,11 +467,11 @@ export function Chapter04GoodStuff({
           </div>
         )}
 
-        {/* TAB 5: SOUNDTRACK */}
-        {activeTab === 'soundtrack' && (
+        {activeTab === 'soundtrack' && data.songs && (
           <SoundtrackExperience
             songs={songs}
             audio={audio}
+            hasBackgroundAudio={hasAudio}
             playlist={playlist}
             reducedMotion={reducedMotion}
             showSongForm={showSongForm}
@@ -507,4 +493,3 @@ export function Chapter04GoodStuff({
     </section>
   );
 }
-

@@ -3,15 +3,23 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import { Float } from '@react-three/drei';
 import * as THREE from 'three';
 
-function CosmicParticles({ count = 380 }: { count?: number }) {
+import type { ThemePalette } from '../profiles/types';
+
+function CosmicParticles({
+  count = 380,
+  theme,
+}: {
+  count?: number;
+  theme?: ThemePalette;
+}) {
   const pointsRef = useRef<THREE.Points>(null);
 
   const [positions, colors] = useMemo(() => {
     const pos = new Float32Array(count * 3);
     const col = new Float32Array(count * 3);
-    const wine = new THREE.Color('#641C35');
-    const champagne = new THREE.Color('#D2B58C');
-    const rose = new THREE.Color('#956071');
+    const wine = new THREE.Color(theme?.wineBurgundy || '#641C35');
+    const champagne = new THREE.Color(theme?.champagne || '#D2B58C');
+    const rose = new THREE.Color(theme?.mutedRose || '#956071');
 
     for (let i = 0; i < count; i++) {
       const r = 3.5 + Math.random() * 11;
@@ -28,7 +36,7 @@ function CosmicParticles({ count = 380 }: { count?: number }) {
       col[i * 3 + 2] = c.b;
     }
     return [pos, col];
-  }, [count]);
+  }, [count, theme]);
 
   useFrame((state, delta) => {
     if (!pointsRef.current) return;
@@ -152,10 +160,13 @@ function CameraRig({ reducedMotion }: { reducedMotion: boolean }) {
 export function OpeningScene3D({
   isMobile,
   reducedMotion,
+  theme,
 }: {
   isMobile: boolean;
   reducedMotion: boolean;
+  theme?: ThemePalette;
 }) {
+  const bgHex = theme?.nearBlack || '#090609';
   return (
     <Canvas
       dpr={isMobile ? [1, 1.25] : [1, 1.75]}
@@ -163,15 +174,15 @@ export function OpeningScene3D({
       camera={{ position: [0, 0, 6.2], fov: 42 }}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
     >
-      <color attach="background" args={['#090609']} />
-      <fog attach="fog" args={['#090609', 5, 16]} />
-      <ambientLight intensity={0.42} color="#956071" />
-      <pointLight position={[4, 3, 4]} intensity={24} color="#D2B58C" distance={14} decay={2} />
-      <pointLight position={[-4, -2, 3]} intensity={22} color="#641C35" distance={13} decay={2} />
-      <pointLight position={[0, 4, -3]} intensity={14} color="#4A1026" distance={14} decay={2} />
+      <color attach="background" args={[bgHex]} />
+      <fog attach="fog" args={[bgHex, 5, 16]} />
+      <ambientLight intensity={0.42} color={theme?.mutedRose || '#956071'} />
+      <pointLight position={[4, 3, 4]} intensity={24} color={theme?.champagne || '#D2B58C'} distance={14} decay={2} />
+      <pointLight position={[-4, -2, 3]} intensity={22} color={theme?.wineBurgundy || '#641C35'} distance={13} decay={2} />
+      <pointLight position={[0, 4, -3]} intensity={14} color={theme?.deepBurgundy || '#4A1026'} distance={14} decay={2} />
 
       <SculptureCenterpiece reducedMotion={reducedMotion} />
-      <CosmicParticles count={isMobile ? 160 : 380} />
+      <CosmicParticles count={isMobile ? 160 : 380} theme={theme} />
       <CameraRig reducedMotion={reducedMotion} />
     </Canvas>
   );

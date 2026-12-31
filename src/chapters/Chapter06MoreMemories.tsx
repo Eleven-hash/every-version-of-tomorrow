@@ -1,14 +1,7 @@
 import { useState } from 'react';
 import { Plus, RotateCcw, Sparkles, Trash2 } from 'lucide-react';
-import {
-  CHAPTER_06_PHOTO,
-  INITIAL_PERSONAL_NOTES,
-  type NoteCategory,
-  type PersonalNote,
-} from '../data/experienceData';
+import type { BirthdayProfile, NoteCategory, PersonalNote } from '../profiles/types';
 import { TiltCard } from '../components/TiltCard';
-
-const NOTES_KEY = 'evot_personal_notes_v1';
 
 const CATEGORIES: NoteCategory[] = [
   'Inside jokes',
@@ -18,32 +11,39 @@ const CATEGORIES: NoteCategory[] = [
   'Little messages',
 ];
 
-const UNVERIFIED_FACTS = [
-  'Fact: Somehow, this became part of the routine. ✨',
-  'Fact: Choosing one favourite movie is still mathematically impossible. 🎬😂',
-  'Fact: You’re officially 18 now. Act responsibly (optional). 🎂🥂',
-  'Fact: At least one Kochi plan is definitely happening. 🌆🏸',
-];
+interface Chapter06MoreMemoriesProps {
+  id: string;
+  chapterNumber: string;
+  profileId: string;
+  data: NonNullable<BirthdayProfile['memoriesBoard']>;
+}
 
-export function Chapter06MoreMemories() {
+export function Chapter06MoreMemories({
+  id,
+  chapterNumber,
+  profileId,
+  data,
+}: Chapter06MoreMemoriesProps) {
+  const notesKey = `evot_personal_notes_${profileId}_v1`;
+
   const [notes, setNotes] = useState<PersonalNote[]>(() => {
     try {
-      const saved = localStorage.getItem(NOTES_KEY);
-      return saved ? (JSON.parse(saved) as PersonalNote[]) : INITIAL_PERSONAL_NOTES;
+      const saved = localStorage.getItem(notesKey);
+      return saved ? (JSON.parse(saved) as PersonalNote[]) : data.initialNotes;
     } catch {
-      return INITIAL_PERSONAL_NOTES;
+      return data.initialNotes;
     }
   });
 
   const [category, setCategory] = useState<NoteCategory>('Inside jokes');
   const [text, setText] = useState('');
   const [factIdx, setFactIdx] = useState<number | null>(null);
-  const [bestActorOpen, setBestActorOpen] = useState(false);
+  const [jokeOpen, setJokeOpen] = useState(false);
 
   const saveNotes = (next: PersonalNote[]) => {
     setNotes(next);
     try {
-      localStorage.setItem(NOTES_KEY, JSON.stringify(next));
+      localStorage.setItem(notesKey, JSON.stringify(next));
     } catch {
       // ignore
     }
@@ -59,102 +59,109 @@ export function Chapter06MoreMemories() {
     setText('');
   };
 
-  const handleDelete = (id: string) => {
-    saveNotes(notes.filter((n) => n.id !== id));
+  const handleDelete = (noteId: string) => {
+    saveNotes(notes.filter((n) => n.id !== noteId));
   };
+
+  const facts = data.easterEggFacts || [];
 
   return (
     <section
-      id="chapter-06"
+      id={id}
       className="relative w-full py-20 sm:py-28 px-6 sm:px-10 bg-[#090609] overflow-hidden"
     >
       <div className="max-w-5xl mx-auto">
         <div className="flex items-center gap-4 text-xs tracking-[0.28em] uppercase text-[#D2B58C]">
-          <span>Chapter 06</span>
+          <span>Chapter {chapterNumber}</span>
           <span className="h-px w-12 bg-[#641C35]" />
-          <span>A Few More Memories</span>
+          <span>{data.chapterTitle}</span>
         </div>
 
         <div className="mt-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <h2 className="font-serif text-4xl sm:text-6xl text-[#EAE0D8] leading-[1.06]">
-              Notes &amp; little
-              <span className="italic text-[#D2B58C]"> extras.</span>
+              {data.heading}
+              <span className="italic text-[#D2B58C]"> {data.highlightedHeading}</span>
             </h2>
-            <p className="mt-2 text-sm text-[#956071]">
-              Editable board for inside jokes, random memories, movie picks, and things we still need to do.
-            </p>
+            <p className="mt-2 text-sm text-[#956071]">{data.description}</p>
           </div>
 
-          <button
-            type="button"
-            onClick={() =>
-              setFactIdx((prev) =>
-                prev === null ? 0 : (prev + 1) % UNVERIFIED_FACTS.length
-              )
-            }
-            className="self-start inline-flex items-center gap-2 rounded-full border border-[#D2B58C]/45 bg-[#30101D]/80 px-4 py-2 text-xs tracking-[0.16em] uppercase text-[#EAE0D8] hover:bg-[#641C35] transition-colors"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-[#D2B58C]" />
-            <span>Little Easter Egg</span>
-          </button>
+          {facts.length > 0 && (
+            <button
+              type="button"
+              onClick={() =>
+                setFactIdx((prev) => (prev === null ? 0 : (prev + 1) % facts.length))
+              }
+              className="self-start inline-flex items-center gap-2 rounded-full border border-[#D2B58C]/45 bg-[#30101D]/80 px-4 py-2 text-xs tracking-[0.16em] uppercase text-[#EAE0D8] hover:bg-[#641C35] transition-colors"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-[#D2B58C]" />
+              <span>Little Easter Egg</span>
+            </button>
+          )}
         </div>
 
-        {factIdx !== null && (
+        {factIdx !== null && facts[factIdx] && (
           <div className="mt-5 rounded-2xl border border-[#D2B58C]/40 bg-[#4A1026]/45 px-5 py-3.5 text-sm italic text-[#EAE0D8]">
-            {UNVERIFIED_FACTS[factIdx]}
+            {facts[factIdx]}
           </div>
         )}
 
-        {/* Special Inside Joke Entry */}
+        {data.featuredJoke && (
+          <div
+            onClick={() => setJokeOpen((v) => !v)}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setJokeOpen((v) => !v);
+              }
+            }}
+            className="mt-8 cursor-pointer glass-panel rounded-2xl p-6 border border-[#641C35]/55 hover:border-[#D2B58C]/65 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          >
+            <div>
+              <span className="text-[10px] tracking-[0.24em] uppercase text-[#D2B58C]">
+                {data.featuredJoke.label}
+              </span>
+              <h3 className="font-serif text-2xl sm:text-3xl text-[#EAE0D8] mt-1">
+                {data.featuredJoke.prompt}
+              </h3>
+            </div>
+            <div className="text-sm sm:text-base italic text-[#D2B58C]">
+              {jokeOpen ? data.featuredJoke.reveal : 'Tap to reveal... 🤫'}
+            </div>
+          </div>
+        )}
+
         <div
-          onClick={() => setBestActorOpen((v) => !v)}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              setBestActorOpen((v) => !v);
-            }
-          }}
-          className="mt-8 cursor-pointer glass-panel rounded-2xl p-6 border border-[#641C35]/55 hover:border-[#D2B58C]/65 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          className={`mt-8 grid grid-cols-1 ${
+            data.photo ? 'lg:grid-cols-12 gap-8 items-start' : ''
+          }`}
         >
-          <div>
-            <span className="text-[10px] tracking-[0.24em] uppercase text-[#D2B58C]">
-              Inside Jokes · 🤫😂
-            </span>
-            <h3 className="font-serif text-2xl sm:text-3xl text-[#EAE0D8] mt-1">
-              “The Best Actor Goes To...” 🏆
-            </h3>
-          </div>
-          <div className="text-sm sm:text-base italic text-[#D2B58C]">
-            {bestActorOpen ? '“If you know, you know. 😂🤫”' : 'Tap to reveal... 🤫'}
-          </div>
-        </div>
+          {data.photo && (
+            <div className="lg:col-span-4 flex justify-center">
+              <TiltCard
+                maxTilt={6}
+                className="w-full max-w-[270px] bg-[#EAE0D8] p-3 pb-7 rounded-sm shadow-2xl rotate-[-1.5deg] hover:rotate-0 transition-transform duration-500"
+              >
+                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-sm bg-[#090609]">
+                  <img
+                    src={data.photo.src}
+                    alt={data.photo.alt}
+                    loading="lazy"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                {data.photo.hiddenNote && (
+                  <p className="mt-3 text-center font-serif italic text-sm text-[#1A0A11]">
+                    “{data.photo.hiddenNote}”
+                  </p>
+                )}
+              </TiltCard>
+            </div>
+          )}
 
-        <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Scrapbook Photo 11 */}
-          <div className="lg:col-span-4 flex justify-center">
-            <TiltCard
-              maxTilt={6}
-              className="w-full max-w-[270px] bg-[#EAE0D8] p-3 pb-7 rounded-sm shadow-2xl rotate-[-1.5deg] hover:rotate-0 transition-transform duration-500"
-            >
-              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-sm bg-[#090609]">
-                <img
-                  src={CHAPTER_06_PHOTO.src}
-                  alt={`Amala — ${CHAPTER_06_PHOTO.caption}`}
-                  loading="lazy"
-                  className="h-full w-full object-cover"
-                />
-              </div>
-              <p className="mt-3 text-center font-serif italic text-sm text-[#1A0A11]">
-                “{CHAPTER_06_PHOTO.hiddenNote}”
-              </p>
-            </TiltCard>
-          </div>
-
-          {/* Editable Notes Column */}
-          <div className="lg:col-span-8">
+          <div className={data.photo ? 'lg:col-span-8' : ''}>
             <form
               onSubmit={handleAdd}
               className="glass-panel rounded-2xl p-5 border border-[#641C35]/45 flex flex-col sm:flex-row gap-3"
@@ -215,12 +222,12 @@ export function Chapter06MoreMemories() {
               ))}
             </div>
 
-            {notes.length !== INITIAL_PERSONAL_NOTES.length && (
+            {notes.length !== data.initialNotes.length && (
               <button
                 type="button"
                 onClick={() => {
-                  setNotes(INITIAL_PERSONAL_NOTES);
-                  localStorage.removeItem(NOTES_KEY);
+                  setNotes(data.initialNotes);
+                  localStorage.removeItem(notesKey);
                 }}
                 className="mt-5 inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.16em] text-[#956071] hover:text-[#EAE0D8]"
               >

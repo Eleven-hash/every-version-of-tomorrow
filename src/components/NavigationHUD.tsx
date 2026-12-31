@@ -1,25 +1,32 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Compass, X } from 'lucide-react';
-import { CHAPTERS } from '../data/experienceData';
+import type { ChapterMeta } from '../profiles/types';
 
 interface NavigationHUDProps {
+  chapters: ChapterMeta[];
+  brandTitle: string;
+  footerLabel: string;
   activeChapterIndex: number;
   onSelectChapter: (index: number) => void;
   hasEntered: boolean;
 }
 
 export function NavigationHUD({
+  chapters,
+  brandTitle,
+  footerLabel,
   activeChapterIndex,
   onSelectChapter,
   hasEntered,
 }: NavigationHUDProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
 
-  if (!hasEntered) return null;
+  if (!hasEntered || chapters.length === 0) return null;
 
-  const current = CHAPTERS[activeChapterIndex] || CHAPTERS[1];
-  const progress = (activeChapterIndex / (CHAPTERS.length - 1)) * 100;
+  const current = chapters[activeChapterIndex] || chapters[1] || chapters[0];
+  const progress =
+    chapters.length > 1 ? (activeChapterIndex / (chapters.length - 1)) * 100 : 100;
 
   return (
     <>
@@ -30,17 +37,16 @@ export function NavigationHUD({
           className="pointer-events-auto group flex items-center gap-2.5 text-left min-w-0 min-h-[40px]"
           aria-label="Return to prologue"
         >
-          <span className="h-2 w-2 rounded-full bg-[#641C35] ring-2 ring-[#D2B58C]/60 shadow-[0_0_14px_rgba(100,28,53,0.9)] transition-transform group-hover:scale-125 shrink-0" />
-          <span className="font-serif text-[11px] sm:text-sm tracking-[0.16em] sm:tracking-[0.22em] uppercase text-[#EAE0D8]/90 truncate max-w-[145px] sm:max-w-none">
-            Every Version of Tomorrow
+          <span className="h-2 w-2 rounded-full bg-[var(--theme-wine-burgundy)] ring-2 ring-[var(--theme-champagne)]/60 transition-transform group-hover:scale-125 shrink-0" />
+          <span className="font-serif text-[11px] sm:text-sm tracking-[0.16em] sm:tracking-[0.22em] uppercase text-[var(--theme-ivory)]/90 truncate max-w-[145px] sm:max-w-none">
+            {brandTitle}
           </span>
         </button>
 
         <div className="pointer-events-auto flex items-center gap-2 sm:gap-5 shrink-0">
-          {/* Compact chapter indicator (number-only at 320px, full title at 400px+) */}
-          <div className="flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-[11px] tracking-[0.14em] sm:tracking-[0.18em] uppercase text-[#EAE0D8]/85 glass-panel rounded-full px-2.5 py-1.5 sm:bg-transparent sm:border-0 sm:backdrop-blur-none sm:p-0">
-            <span className="text-[#D2B58C] font-medium">{current.number}</span>
-            <span className="hidden min-[400px]:inline text-[#956071]">/</span>
+          <div className="flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-[11px] tracking-[0.14em] sm:tracking-[0.18em] uppercase text-[var(--theme-ivory)]/85 glass-panel rounded-full px-2.5 py-1.5 sm:bg-transparent sm:border-0 sm:backdrop-blur-none sm:p-0">
+            <span className="text-[var(--theme-champagne)] font-medium">{current.number}</span>
+            <span className="hidden min-[400px]:inline text-[var(--theme-muted-rose)]">/</span>
             <span className="hidden min-[400px]:inline max-w-[82px] sm:max-w-none truncate">
               {current.title}
             </span>
@@ -50,18 +56,18 @@ export function NavigationHUD({
             type="button"
             onClick={() => setDrawerOpen(true)}
             aria-label="Open chapter index"
-            className="glass-panel flex items-center justify-center gap-2 rounded-full min-h-[40px] px-3.5 py-2 text-[11px] tracking-[0.18em] uppercase text-[#EAE0D8] hover:border-[#641C35] hover:shadow-[0_0_20px_rgba(100,28,53,0.45)] transition-all"
+            className="glass-panel flex items-center justify-center gap-2 rounded-full min-h-[40px] px-3.5 py-2 text-[11px] tracking-[0.18em] uppercase text-[var(--theme-ivory)] hover:border-[var(--theme-champagne)]/60 transition-all"
           >
-            <Compass className="w-4 h-4 text-[#D2B58C]" />
+            <Compass className="w-4 h-4 text-[var(--theme-champagne)]" />
             <span className="hidden sm:inline">Chapters</span>
           </button>
         </div>
       </header>
 
       {/* Top progress hairline */}
-      <div className="fixed top-0 left-0 right-0 z-50 h-[2px] bg-[#1A0A11] pointer-events-none">
+      <div className="fixed top-0 left-0 right-0 z-50 h-[2px] bg-[var(--theme-black-cherry)] pointer-events-none">
         <div
-          className="h-full bg-gradient-to-r from-[#4A1026] via-[#641C35] to-[#D2B58C] transition-all duration-500 ease-out shadow-[0_0_10px_rgba(210,181,140,0.5)]"
+          className="h-full bg-gradient-to-r from-[var(--theme-deep-burgundy)] via-[var(--theme-wine-burgundy)] to-[var(--theme-champagne)] transition-all duration-500 ease-out"
           style={{ width: `${Math.max(6, progress)}%` }}
         />
       </div>
@@ -69,9 +75,9 @@ export function NavigationHUD({
       {/* Tablet compact dot-rail sidebar (768px - 1023px) */}
       <nav
         aria-label="Chapter progress tablet"
-        className="fixed right-3 top-1/2 -translate-y-1/2 z-40 hidden md:flex lg:hidden flex-col items-center gap-2.5 glass-panel rounded-full px-2 py-3 border border-[#641C35]/40"
+        className="fixed right-3 top-1/2 -translate-y-1/2 z-40 hidden md:flex lg:hidden flex-col items-center gap-2.5 glass-panel rounded-full px-2 py-3 border border-[var(--theme-wine-burgundy)]/45"
       >
-        {CHAPTERS.slice(1).map((ch, idx) => {
+        {chapters.slice(1).map((ch, idx) => {
           const actualIdx = idx + 1;
           const active = actualIdx === activeChapterIndex;
           return (
@@ -86,8 +92,8 @@ export function NavigationHUD({
               <span
                 className={`block rounded-full transition-all duration-300 ${
                   active
-                    ? 'w-2.5 h-2.5 bg-[#D2B58C] ring-2 ring-[#641C35]'
-                    : 'w-1.5 h-1.5 bg-[#956071]/50 hover:bg-[#D2B58C]'
+                    ? 'w-2.5 h-2.5 bg-[var(--theme-champagne)] ring-2 ring-[var(--theme-wine-burgundy)]'
+                    : 'w-1.5 h-1.5 bg-[var(--theme-muted-rose)]/50 hover:bg-[var(--theme-champagne)]'
                 }`}
               />
             </button>
@@ -95,18 +101,18 @@ export function NavigationHUD({
         })}
       </nav>
 
-      {/* Preserved & Refined Burgundy Desktop Scrolling Sidebar (1024px+) */}
+      {/* Desktop Scrolling Sidebar (1024px+) */}
       <nav
         aria-label="Chapter progress"
-        className="fixed right-5 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col items-end gap-3 glass-panel rounded-2xl px-3.5 py-4 border border-[#641C35]/40 shadow-[0_12px_40px_rgba(9,6,9,0.75)]"
+        className="fixed right-5 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col items-end gap-3 glass-panel rounded-2xl px-3.5 py-4 border border-[var(--theme-wine-burgundy)]/45 shadow-[0_12px_40px_rgba(0,0,0,0.75)]"
       >
-        <div className="w-full flex items-center justify-end gap-2 pb-1.5 border-b border-[#956071]/20">
-          <span className="text-[9px] tracking-[0.24em] uppercase text-[#956071]">
+        <div className="w-full flex items-center justify-end gap-2 pb-1.5 border-b border-[var(--theme-muted-rose)]/20">
+          <span className="text-[9px] tracking-[0.24em] uppercase text-[var(--theme-muted-rose)]">
             {Math.round(progress)}%
           </span>
         </div>
 
-        {CHAPTERS.slice(1).map((ch, idx) => {
+        {chapters.slice(1).map((ch, idx) => {
           const actualIdx = idx + 1;
           const active = actualIdx === activeChapterIndex;
           return (
@@ -120,8 +126,8 @@ export function NavigationHUD({
               <span
                 className={`text-[10px] tracking-[0.18em] uppercase transition-all duration-300 ${
                   active
-                    ? 'opacity-100 text-[#D2B58C] font-medium translate-x-0'
-                    : 'opacity-55 text-[#EAE0D8]/65 group-hover:opacity-100 group-hover:text-[#EAE0D8]'
+                    ? 'opacity-100 text-[var(--theme-champagne)] font-medium translate-x-0'
+                    : 'opacity-55 text-[var(--theme-ivory)]/65 group-hover:opacity-100 group-hover:text-[var(--theme-ivory)]'
                 }`}
               >
                 {ch.number} · {ch.title}
@@ -129,8 +135,8 @@ export function NavigationHUD({
               <span
                 className={`block rounded-full transition-all duration-300 ${
                   active
-                    ? 'w-6 h-[3px] bg-[#641C35] ring-1 ring-[#D2B58C]/70 shadow-[0_0_12px_rgba(100,28,53,0.9)]'
-                    : 'w-2 h-[2px] bg-[#956071]/40 group-hover:w-4 group-hover:bg-[#D2B58C]/80'
+                    ? 'w-6 h-[3px] bg-[var(--theme-wine-burgundy)] ring-1 ring-[var(--theme-champagne)]/70'
+                    : 'w-2 h-[2px] bg-[var(--theme-muted-rose)]/40 group-hover:w-4 group-hover:bg-[var(--theme-champagne)]/80'
                 }`}
               />
             </button>
@@ -154,7 +160,7 @@ export function NavigationHUD({
                   Index of Chapters
                 </p>
                 <h2 className="font-serif text-2xl sm:text-3xl text-[#EAE0D8] mt-1">
-                  Every Version of Tomorrow
+                  {brandTitle}
                 </h2>
               </div>
               <button
@@ -168,7 +174,7 @@ export function NavigationHUD({
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 my-8 max-w-6xl w-full mx-auto">
-              {CHAPTERS.map((ch, idx) => {
+              {chapters.map((ch, idx) => {
                 const isActive = idx === activeChapterIndex;
                 return (
                   <button
@@ -198,7 +204,7 @@ export function NavigationHUD({
             </div>
 
             <div className="text-center text-xs tracking-[0.2em] uppercase text-[#956071]">
-              For Amala · December 13, 2026
+              {footerLabel}
             </div>
           </motion.div>
         )}

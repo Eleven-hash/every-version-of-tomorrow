@@ -26,23 +26,23 @@ export function AudioPlayerPill({ audio, hasEntered }: AudioPlayerPillProps) {
 
   return (
     <div className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 sm:bottom-6 sm:right-6 z-50 max-w-[calc(100vw-2rem)]">
-      <div className="glass-panel rounded-full px-3 py-2 flex items-center gap-2.5 sm:gap-3 shadow-[0_12px_40px_rgba(9,6,9,0.85)] border border-[#641C35]/50">
+      <div className="glass-panel rounded-full px-3 py-2 flex items-center gap-2.5 sm:gap-3 shadow-[0_12px_40px_rgba(0,0,0,0.85)] border border-[var(--theme-wine-burgundy)]/60">
         <button
           type="button"
           onClick={audio.togglePlay}
           aria-label={audio.isPlaying ? 'Pause soundtrack' : 'Play soundtrack'}
-          className="h-10 w-10 sm:h-8 sm:w-8 rounded-full bg-[#4A1026] border border-[#D2B58C]/45 flex items-center justify-center text-[#EAE0D8] hover:bg-[#641C35] transition-colors shrink-0"
+          className="h-10 w-10 sm:h-8 sm:w-8 rounded-full bg-[var(--theme-deep-burgundy)] border border-[var(--theme-champagne)]/45 flex items-center justify-center text-[var(--theme-ivory)] hover:bg-[var(--theme-wine-burgundy)] transition-colors shrink-0"
         >
           {audio.isPlaying ? <Pause className="w-4 h-4 sm:w-3.5 sm:h-3.5" /> : <Play className="w-4 h-4 sm:w-3.5 sm:h-3.5 ml-0.5" />}
         </button>
 
         <div className="flex flex-col min-w-[110px] sm:min-w-[150px]">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[10px] tracking-[0.18em] uppercase text-[#D2B58C] flex items-center gap-1.5 truncate">
+            <span className="text-[10px] tracking-[0.18em] uppercase text-[var(--theme-champagne)] flex items-center gap-1.5 truncate">
               <Music className="w-3 h-3 shrink-0" />
               <span>Soundtrack</span>
             </span>
-            <span className="text-[10px] text-[#956071] tabular-nums">
+            <span className="text-[10px] text-[var(--theme-muted-rose)] tabular-nums">
               {formatTime(audio.currentTime)}
             </span>
           </div>
@@ -54,9 +54,9 @@ export function AudioPlayerPill({ audio, hasEntered }: AudioPlayerPillProps) {
             value={audio.currentTime}
             onChange={(e) => audio.seek(Number(e.target.value))}
             aria-label="Seek soundtrack"
-            className="mt-1 h-1 w-full accent-[#D2B58C] cursor-pointer rounded-lg"
+            className="mt-1 h-1 w-full accent-[var(--theme-champagne)] cursor-pointer rounded-lg"
             style={{
-              background: `linear-gradient(to right, #641C35 ${progressPct}%, rgba(149,96,113,0.22) ${progressPct}%)`,
+              background: `linear-gradient(to right, var(--theme-wine-burgundy) ${progressPct}%, rgba(149,96,113,0.22) ${progressPct}%)`,
             }}
           />
         </div>

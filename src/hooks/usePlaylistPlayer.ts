@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { SongItem } from '../data/experienceData';
+import type { SongItem } from '../profiles/types';
 
 export interface PlaylistPlayerState {
   activeSong: SongItem | null;
