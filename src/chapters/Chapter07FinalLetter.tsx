@@ -110,9 +110,21 @@ export function Chapter07FinalLetter({
               transition={{ duration: reducedMotion ? 0.2 : 0.9, ease: [0.22, 1, 0.36, 1] }}
               className="mt-10 mx-auto max-w-2xl rounded-3xl border border-[var(--theme-wine-burgundy)]/60 bg-gradient-to-b from-[var(--theme-dark-wine)]/55 via-[var(--theme-black-cherry)]/90 to-[var(--theme-near-black)]/95 p-7 sm:p-12 shadow-[0_24px_80px_rgba(0,0,0,0.9)]"
             >
-              <h3 className="font-serif text-2xl sm:text-3xl text-[var(--theme-champagne)] mb-8 pb-4 border-b border-[var(--theme-wine-burgundy)]/45">
-                {data.heading}
-              </h3>
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 mb-8 pb-6 border-b border-[var(--theme-wine-burgundy)]/45">
+                <h3 className="font-serif text-2xl sm:text-3xl text-[var(--theme-champagne)]">
+                  {data.heading}
+                </h3>
+                {data.photo && (
+                  <div className="w-24 sm:w-28 aspect-[3/4] rounded-xl overflow-hidden border border-[var(--theme-champagne)]/35 shrink-0 shadow-lg">
+                    <img
+                      src={data.photo.src}
+                      alt={data.photo.alt}
+                      loading="lazy"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                )}
+              </div>
 
               <div className="space-y-5 sm:space-y-6 font-serif text-[17px] sm:text-xl text-[var(--theme-ivory)]/92 leading-[1.78]">
                 {data.paragraphs.map((paragraph, i) => {

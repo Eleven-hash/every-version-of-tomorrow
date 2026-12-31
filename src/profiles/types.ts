@@ -39,6 +39,7 @@ export interface MediaItem {
   mediaType?: 'image' | 'video';
   caption?: string;
   hiddenNote?: string;
+  credit?: string;
   frameStyle?: 'editorial' | 'polaroid' | 'float';
   badge?: string;
   objectFit?: 'cover' | 'contain';
@@ -165,6 +166,7 @@ export interface BirthdayProfile {
     chapterSubtitle: string;
     heading: string;
     highlightedHeading: string;
+    intro?: string;
     helperText?: string;
     items: MediaItem[];
     spotlight?: {
@@ -240,6 +242,7 @@ export interface BirthdayProfile {
     envelopeBadge: string;
     heading: string;
     paragraphs: string[];
+    photo?: MediaItem;
     highlightPrefix?: string;
     replayLabel?: string;
     hideReplay?: boolean;
@@ -251,6 +254,7 @@ export interface BirthdayProfile {
     highlightedHeading: string;
     paragraphs: string[];
     threads?: string[];
+    photo?: MediaItem;
   };
   bleach?: {
     chapterTitle: string;
@@ -258,6 +262,7 @@ export interface BirthdayProfile {
     heading: string;
     highlightedHeading: string;
     paragraphs: string[];
+    photos?: MediaItem[];
   };
   goaMemory?: {
     chapterTitle: string;
@@ -266,6 +271,7 @@ export interface BirthdayProfile {
     highlightedHeading: string;
     paragraphs: string[];
     highlights?: string[];
+    locationNote?: string;
     photos?: MediaItem[];
   };
   futureHopes?: {
@@ -274,8 +280,10 @@ export interface BirthdayProfile {
     heading: string;
     highlightedHeading: string;
     intro: string;
+    paragraphs?: string[];
     ideas: string[];
     closing: string;
+    photos?: MediaItem[];
   };
   closingWish?: {
     chapterTitle: string;
@@ -283,6 +291,8 @@ export interface BirthdayProfile {
     eyebrow: string;
     headline: string;
     finalLine: string;
+    photo?: MediaItem;
+    credits?: string[];
     replayLabel?: string;
   };
 }

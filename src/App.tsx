@@ -320,6 +320,8 @@ export default function App() {
                 highlightedHeading={profile.filmsAndSeries.highlightedHeading}
                 paragraphs={profile.filmsAndSeries.paragraphs}
                 tags={profile.filmsAndSeries.threads}
+                photo={profile.filmsAndSeries.photo}
+                monochrome={profile.monochromePhotos}
               />
             )}
             {profile.bleach && (
@@ -331,6 +333,8 @@ export default function App() {
                 heading={profile.bleach.heading}
                 highlightedHeading={profile.bleach.highlightedHeading}
                 paragraphs={profile.bleach.paragraphs}
+                photos={profile.bleach.photos}
+                monochrome={profile.monochromePhotos}
               />
             )}
             {profile.goaMemory && (
@@ -343,6 +347,7 @@ export default function App() {
                 highlightedHeading={profile.goaMemory.highlightedHeading}
                 paragraphs={profile.goaMemory.paragraphs}
                 tags={profile.goaMemory.highlights}
+                locationNote={profile.goaMemory.locationNote}
                 photos={profile.goaMemory.photos}
                 monochrome={profile.monochromePhotos}
               />
@@ -407,9 +412,13 @@ export default function App() {
                 chapterSubtitle={profile.futureHopes.chapterSubtitle}
                 heading={profile.futureHopes.heading}
                 highlightedHeading={profile.futureHopes.highlightedHeading}
-                paragraphs={[profile.futureHopes.intro]}
+                paragraphs={
+                  profile.futureHopes.paragraphs || [profile.futureHopes.intro]
+                }
                 tags={profile.futureHopes.ideas}
                 closingNote={profile.futureHopes.closing}
+                photos={profile.futureHopes.photos}
+                monochrome={profile.monochromePhotos}
               />
             )}
             {profile.closingWish && (
@@ -421,6 +430,9 @@ export default function App() {
                 eyebrow={profile.closingWish.eyebrow}
                 headline={profile.closingWish.headline}
                 finalLine={profile.closingWish.finalLine}
+                photo={profile.closingWish.photo}
+                monochrome={profile.monochromePhotos}
+                credits={profile.closingWish.credits}
                 replayLabel={profile.closingWish.replayLabel}
                 onReplay={handleReplay}
               />

@@ -71,15 +71,22 @@ export function Chapter03HerWorld({
         </div>
 
         <div className="mt-5 flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <h2 className="font-serif text-4xl sm:text-6xl text-[var(--theme-ivory)] leading-[1.06]">
-            {data.heading}
-            <span className="italic text-[var(--theme-champagne)]">
-              {' '}
-              {data.highlightedHeading}
-            </span>
-          </h2>
+          <div>
+            <h2 className="font-serif text-4xl sm:text-6xl text-[var(--theme-ivory)] leading-[1.06]">
+              {data.heading}
+              <span className="italic text-[var(--theme-champagne)]">
+                {' '}
+                {data.highlightedHeading}
+              </span>
+            </h2>
+            {data.intro && (
+              <p className="mt-4 max-w-2xl text-sm sm:text-base text-[var(--theme-ivory)]/80 leading-relaxed">
+                {data.intro}
+              </p>
+            )}
+          </div>
           {data.helperText && (
-            <p className="text-xs tracking-[0.18em] uppercase text-[var(--theme-muted-rose)]">
+            <p className="text-xs tracking-[0.18em] uppercase text-[var(--theme-muted-rose)] shrink-0">
               {data.helperText}
             </p>
           )}
