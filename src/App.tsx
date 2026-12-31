@@ -435,6 +435,7 @@ export default function App() {
                 data={profile.finalLetter}
                 theme={profile.theme}
                 hasWebGL={hasWebGL}
+                isMobile={isMobile}
                 reducedMotion={prefersReducedMotion}
                 onReplay={handleReplay}
               />

@@ -12,6 +12,7 @@ interface Chapter07FinalLetterProps {
   data: NonNullable<BirthdayProfile['finalLetter']>;
   theme?: BirthdayProfile['theme'];
   hasWebGL: boolean;
+  isMobile?: boolean;
   reducedMotion: boolean;
   onReplay: () => void;
 }
@@ -22,6 +23,7 @@ export function Chapter07FinalLetter({
   data,
   theme,
   hasWebGL,
+  isMobile = false,
   reducedMotion,
   onReplay,
 }: Chapter07FinalLetterProps) {
@@ -174,7 +176,13 @@ export function Chapter07FinalLetter({
                 </div>
               )}
 
-              <DigitalFlowerMoment reducedMotion={reducedMotion} />
+              <DigitalFlowerMoment
+                photoSrc={data.photo?.src || '/birthdays/nithya/nithya-06.jpeg'}
+                photoAlt={data.photo?.alt || 'Portrait of Nithya'}
+                hasWebGL={hasWebGL}
+                isMobile={isMobile}
+                reducedMotion={reducedMotion}
+              />
             </motion.article>
           )}
         </AnimatePresence>
