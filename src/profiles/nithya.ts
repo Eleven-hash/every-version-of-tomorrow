@@ -31,9 +31,9 @@ export const nithyaProfile: BirthdayProfile = {
       'One year quietly closes, another begins—and both feel worth keeping because you are in them, Nithya.',
     enterLabel: 'Enter',
     photo: {
-      id: 'nithya-01',
-      src: '/birthdays/nithya/nithya-01.jpeg',
-      alt: 'Nithya standing in a white dress in front of carved temple panels and hanging lamps',
+      id: 'nithya-04',
+      src: '/birthdays/nithya/nithya-04.jpeg',
+      alt: 'Nithya seated on a flower-decorated swing in a white and blue kasavu saree',
       frameStyle: 'editorial',
     },
   },
@@ -109,10 +109,10 @@ export const nithyaProfile: BirthdayProfile = {
         frameStyle: 'editorial',
       },
       {
-        id: 'nithya-04',
-        src: '/birthdays/nithya/nithya-04.jpeg',
-        alt: 'Nithya seated on a decorated swing in a white and blue saree',
-        caption: '02 · In motion',
+        id: 'nithya-01',
+        src: '/birthdays/nithya/nithya-01.jpeg',
+        alt: 'Nithya standing in a white dress in front of carved temple panels and hanging lamps',
+        caption: '02 · Temple lamps',
         frameStyle: 'polaroid',
       },
       {

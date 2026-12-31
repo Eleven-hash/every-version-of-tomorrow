@@ -62,7 +62,7 @@ export function ChapterNarrative({
     <section
       id={id}
       ref={ref}
-      className="relative w-full py-20 sm:py-28 px-6 sm:px-10 overflow-hidden"
+      className="relative w-full py-20 sm:py-28 px-6 sm:px-10 lg:pr-48 overflow-hidden"
       style={{
         background:
           'linear-gradient(180deg, var(--theme-near-black) 0%, var(--theme-black-cherry) 50%, var(--theme-near-black) 100%)',

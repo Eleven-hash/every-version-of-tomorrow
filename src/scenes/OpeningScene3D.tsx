@@ -62,76 +62,85 @@ function CosmicParticles({
   );
 }
 
-function SculptureCenterpiece({ reducedMotion }: { reducedMotion: boolean }) {
+function SculptureCenterpiece({
+  reducedMotion,
+  isMobile,
+}: {
+  reducedMotion: boolean;
+  isMobile: boolean;
+}) {
   const groupRef = useRef<THREE.Group>(null);
   const ring1Ref = useRef<THREE.Mesh>(null);
   const ring2Ref = useRef<THREE.Mesh>(null);
   const ring3Ref = useRef<THREE.Mesh>(null);
 
+  const baseX = isMobile ? 0 : -2.55;
+  const baseY = isMobile ? 1.65 : 0.25;
+
   useFrame((state, delta) => {
     if (reducedMotion) return;
     const t = state.clock.elapsedTime;
     if (groupRef.current) {
-      groupRef.current.rotation.y += delta * 0.14;
+      groupRef.current.rotation.y += delta * 0.12;
       groupRef.current.position.x = THREE.MathUtils.lerp(
         groupRef.current.position.x,
-        state.pointer.x * 0.25,
+        baseX + state.pointer.x * 0.18,
         0.04
       );
       groupRef.current.position.y = THREE.MathUtils.lerp(
         groupRef.current.position.y,
-        state.pointer.y * 0.18,
+        baseY + state.pointer.y * 0.14,
         0.04
       );
     }
     if (ring1Ref.current) {
-      ring1Ref.current.rotation.x = t * 0.22;
-      ring1Ref.current.rotation.y = t * 0.14;
+      ring1Ref.current.rotation.x = t * 0.2;
+      ring1Ref.current.rotation.y = t * 0.12;
     }
     if (ring2Ref.current) {
-      ring2Ref.current.rotation.y = -t * 0.18;
-      ring2Ref.current.rotation.z = t * 0.12;
+      ring2Ref.current.rotation.y = -t * 0.16;
+      ring2Ref.current.rotation.z = t * 0.1;
     }
     if (ring3Ref.current) {
-      ring3Ref.current.rotation.x = -t * 0.12;
-      ring3Ref.current.rotation.z = -t * 0.2;
+      ring3Ref.current.rotation.x = -t * 0.1;
+      ring3Ref.current.rotation.z = -t * 0.18;
     }
   });
 
   return (
-    <Float speed={reducedMotion ? 0 : 1.4} rotationIntensity={0.2} floatIntensity={0.35}>
-      <group ref={groupRef}>
+    <Float speed={reducedMotion ? 0 : 1.2} rotationIntensity={0.15} floatIntensity={0.25}>
+      <group ref={groupRef} position={[baseX, baseY, -1.4]} scale={isMobile ? 0.56 : 0.68}>
         <mesh>
           <icosahedronGeometry args={[0.92, 1]} />
           <meshPhysicalMaterial
-            color="#30101D"
-            emissive="#4A1026"
-            emissiveIntensity={0.55}
-            roughness={0.14}
-            metalness={0.42}
+            color="#141418"
+            emissive="#1E1E24"
+            emissiveIntensity={0.35}
+            roughness={0.18}
+            metalness={0.45}
             clearcoat={1}
-            clearcoatRoughness={0.08}
+            clearcoatRoughness={0.1}
           />
         </mesh>
 
         <mesh scale={1.06}>
           <icosahedronGeometry args={[0.92, 1]} />
-          <meshBasicMaterial color="#D2B58C" wireframe transparent opacity={0.26} />
+          <meshBasicMaterial color="#E2E4E9" wireframe transparent opacity={0.14} />
         </mesh>
 
         <mesh ref={ring1Ref} rotation={[Math.PI / 3, 0.2, 0]}>
-          <torusGeometry args={[1.65, 0.015, 16, 120]} />
-          <meshStandardMaterial color="#D2B58C" metalness={0.9} roughness={0.2} />
+          <torusGeometry args={[1.65, 0.012, 16, 120]} />
+          <meshStandardMaterial color="#E2E4E9" metalness={0.9} roughness={0.2} transparent opacity={0.45} />
         </mesh>
 
         <mesh ref={ring2Ref} rotation={[-Math.PI / 4, 0.6, 0]}>
-          <torusGeometry args={[2.05, 0.011, 16, 120]} />
-          <meshStandardMaterial color="#641C35" metalness={0.85} roughness={0.25} />
+          <torusGeometry args={[2.05, 0.009, 16, 120]} />
+          <meshStandardMaterial color="#8E929B" metalness={0.85} roughness={0.25} transparent opacity={0.35} />
         </mesh>
 
         <mesh ref={ring3Ref} rotation={[0.4, -Math.PI / 3, 0.3]}>
-          <torusGeometry args={[2.45, 0.009, 16, 120]} />
-          <meshStandardMaterial color="#956071" metalness={0.75} roughness={0.3} transparent opacity={0.55} />
+          <torusGeometry args={[2.45, 0.008, 16, 120]} />
+          <meshStandardMaterial color="#8E929B" metalness={0.75} roughness={0.3} transparent opacity={0.25} />
         </mesh>
       </group>
     </Float>
@@ -181,7 +190,7 @@ export function OpeningScene3D({
       <pointLight position={[-4, -2, 3]} intensity={22} color={theme?.wineBurgundy || '#641C35'} distance={13} decay={2} />
       <pointLight position={[0, 4, -3]} intensity={14} color={theme?.deepBurgundy || '#4A1026'} distance={14} decay={2} />
 
-      <SculptureCenterpiece reducedMotion={reducedMotion} />
+      <SculptureCenterpiece reducedMotion={reducedMotion} isMobile={isMobile} />
       <CosmicParticles count={isMobile ? 160 : 380} theme={theme} />
       <CameraRig reducedMotion={reducedMotion} />
     </Canvas>
