@@ -45,13 +45,13 @@ export const nithyaProfile: BirthdayProfile = {
     lines: [
       'For all the time we spent in the same college, we were surprisingly quiet around each other. We crossed the same halls and shared the same campus days, but barely traded more than a passing word in person.',
       'Everything changed only after college ended. What began as a simple phone call turned into hours of talking—and before either of us realized it, those calls became part of nearly every single day.',
-      'For almost three years now, we have talked through old college stories, how our days went, the small frustrations, the random laughs, and whatever else happened to be on our minds. The quietest acquaintance at college became the person I call first.',
+      'For four years now, we have talked through old college stories, how our days went, the small frustrations, the random laughs, and whatever else happened to be on our minds. The quietest acquaintance at college became the person I call first.',
     ],
     tags: [
       'Same College',
       'After-College Calls',
       'Hours on the Phone',
-      'Nearly Three Years',
+      'Four Years',
     ],
     photo: {
       id: 'nithya-02',
