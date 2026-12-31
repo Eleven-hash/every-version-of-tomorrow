@@ -182,14 +182,18 @@ export function ChapterNarrative({
                 maxTilt={5}
                 className="rounded-2xl border border-[var(--theme-wine-burgundy)]/55 bg-[var(--theme-black-cherry)] p-3 shadow-xl"
               >
-                <div className="aspect-[16/10] w-full overflow-hidden rounded-xl bg-[var(--theme-near-black)] relative">
+                <div
+                  className={`${
+                    item.objectFit === 'contain' ? 'aspect-[3/4]' : 'aspect-[16/10]'
+                  } w-full overflow-hidden rounded-xl bg-[var(--theme-near-black)] relative`}
+                >
                   <img
                     src={item.src}
                     alt={item.alt}
                     loading="lazy"
-                    className={`h-full w-full object-cover ${
-                      monochrome ? 'grayscale contrast-[1.06]' : ''
-                    }`}
+                    className={`h-full w-full ${
+                      item.objectFit === 'contain' ? 'object-contain' : 'object-cover'
+                    } ${monochrome ? 'grayscale contrast-[1.06]' : ''}`}
                   />
                   {item.badge && (
                     <span className="absolute top-2.5 left-2.5 rounded-full bg-[var(--theme-near-black)]/85 border border-[var(--theme-champagne)]/35 px-2.5 py-0.5 text-[9px] tracking-[0.18em] uppercase text-[var(--theme-champagne)]">
