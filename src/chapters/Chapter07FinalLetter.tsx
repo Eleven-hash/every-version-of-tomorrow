@@ -4,6 +4,7 @@ import { MailOpen, RotateCcw } from 'lucide-react';
 import type { BirthdayProfile } from '../profiles/types';
 import { WebGLCanvasWrapper } from '../components/WebGLCanvasWrapper';
 import { EnvelopeScene3D } from '../scenes/EnvelopeScene3D';
+import { DigitalFlowerMoment } from '../components/DigitalFlowerMoment';
 
 interface Chapter07FinalLetterProps {
   id: string;
@@ -39,7 +40,7 @@ export function Chapter07FinalLetter({
       className="relative min-h-screen w-full pt-20 pb-28 sm:py-28 px-5 sm:px-10 overflow-hidden"
       style={{
         background:
-          'linear-gradient(180deg, var(--theme-near-black) 0%, var(--theme-black-cherry) 50%, var(--theme-near-black) 100%)',
+          'linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--theme-black-cherry) 68%, transparent) 50%, transparent 100%)',
       }}
     >
       <div className="max-w-3xl mx-auto">
@@ -172,6 +173,8 @@ export function Chapter07FinalLetter({
                   </button>
                 </div>
               )}
+
+              <DigitalFlowerMoment reducedMotion={reducedMotion} />
             </motion.article>
           )}
         </AnimatePresence>

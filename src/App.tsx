@@ -19,6 +19,8 @@ import { Chapter05SomedayMaybe } from './chapters/Chapter05SomedayMaybe';
 import { Chapter06MoreMemories } from './chapters/Chapter06MoreMemories';
 import { Chapter07FinalLetter } from './chapters/Chapter07FinalLetter';
 import { ChapterClosingWish, ChapterNarrative } from './chapters/ChapterNarrative';
+import { WebGLCanvasWrapper } from './components/WebGLCanvasWrapper';
+import { WalkthroughScene3D } from './scenes/WalkthroughScene3D';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -168,7 +170,21 @@ export default function App() {
 
   const [hasEntered, setHasEntered] = useState(false);
   const [activeChapterIndex, setActiveChapterIndex] = useState(0);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const lenisRef = useRef<Lenis | null>(null);
+
+  useEffect(() => {
+    if (!hasEntered) return;
+    const onScroll = () => {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      if (maxScroll > 0) {
+        setScrollProgress(Math.min(1, Math.max(0, window.scrollY / maxScroll)));
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [hasEntered]);
 
   useEffect(() => {
     if (!hasEntered || prefersReducedMotion) return;
@@ -263,8 +279,27 @@ export default function App() {
     ? `For ${profile.recipient.name} · ${profile.recipient.birthdayDate}`
     : `For ${profile.recipient.name}`;
 
+  const activeChapterKey = visibleChapters[activeChapterIndex]?.key || 'opening';
+
   return (
     <div className="relative min-h-screen bg-[var(--theme-near-black)] text-[var(--theme-ivory)]">
+      {hasEntered && (
+        <WebGLCanvasWrapper
+          hasWebGL={hasWebGL}
+          alwaysMount
+          fallback={<div className="fixed inset-0 pointer-events-none" />}
+          className="fixed inset-0 z-0 pointer-events-none opacity-75"
+        >
+          <WalkthroughScene3D
+            activeChapterKey={activeChapterKey}
+            scrollProgress={scrollProgress}
+            theme={profile.theme}
+            isMobile={isMobile}
+            reducedMotion={prefersReducedMotion}
+          />
+        </WebGLCanvasWrapper>
+      )}
+
       <div className="film-grain" aria-hidden="true" />
       <CustomCursor disabled={isMobile || prefersReducedMotion} />
 
@@ -281,7 +316,7 @@ export default function App() {
         <AudioPlayerPill audio={coordinatedAudio} hasEntered={hasEntered} />
       )}
 
-      <main>
+      <main className="relative z-10">
         <Chapter00Opening
           data={profile.opening}
           theme={profile.theme}

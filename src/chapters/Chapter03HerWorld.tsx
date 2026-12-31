@@ -60,7 +60,7 @@ export function Chapter03HerWorld({
       className="relative w-full py-20 sm:py-28 px-6 sm:px-10"
       style={{
         background:
-          'linear-gradient(180deg, var(--theme-near-black) 0%, var(--theme-black-cherry) 50%, var(--theme-near-black) 100%)',
+          'linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--theme-black-cherry) 65%, transparent) 50%, transparent 100%)',
       }}
     >
       <div className="max-w-6xl mx-auto">
