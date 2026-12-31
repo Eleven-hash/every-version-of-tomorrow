@@ -69,6 +69,7 @@ export const nithyaProfile: BirthdayProfile = {
     paragraphs: [
       'Somewhere between catching up on our days, films and series became one of our easiest threads. You have always loved getting lost in a good series, and you bring that same curiosity to movies too.',
       'Whether we are talking through the tension of a horror film late at night or trading thoughts on the Marvel Cinematic Universe, it has never been about making a neat list of favorites. It is just about how naturally a single episode or scene can keep us talking for another hour.',
+      'One of my favorite parts of our friendship is that I can tell you the whole story of whatever I’ve watched—an anime you haven’t seen, a film, or a series I can’t stop thinking about. I’ll tell you every twist and every little detail, and you’ll listen, ask questions, and follow along with me. I love that you let me ramble about the stories I enjoy and make me feel like they’re worth telling all over again. Those conversations became another way we shared our worlds.',
     ],
     threads: ['Series', 'Cinema', 'Horror Movies', 'Marvel Cinematic Universe'],
     photo: {
