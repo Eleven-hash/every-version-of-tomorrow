@@ -201,6 +201,7 @@ export const nithyaProfile: BirthdayProfile = {
       'When anything happens, you’re one of the first people I want to call. Your presence makes me feel understood and less alone. Being close to you is one of the greatest comforts in my life, and I’m so grateful for the person you are.',
       'I don’t know what the future will call us, and I won’t speak for your heart. I only know that when I imagine all the adventures and ordinary tomorrows still ahead, I hope you’re in many of them. Sometimes I imagine what a life beside someone like you could look like, and the thought makes me happy. I’m telling you because you deserve to know how precious you are to me.',
       'Happy birthday, Nithya. If the year ahead grants me one selfish wish, let it be a few more tomorrows with you in them.',
+      'I love you.',
     ],
   },
   futureHopes: {
