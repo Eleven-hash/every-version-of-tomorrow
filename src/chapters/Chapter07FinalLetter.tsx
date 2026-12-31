@@ -4,7 +4,6 @@ import { MailOpen, RotateCcw } from 'lucide-react';
 import type { BirthdayProfile } from '../profiles/types';
 import { WebGLCanvasWrapper } from '../components/WebGLCanvasWrapper';
 import { EnvelopeScene3D } from '../scenes/EnvelopeScene3D';
-import { DigitalFlowerMoment } from '../components/DigitalFlowerMoment';
 
 interface Chapter07FinalLetterProps {
   id: string;
@@ -175,14 +174,6 @@ export function Chapter07FinalLetter({
                   </button>
                 </div>
               )}
-
-              <DigitalFlowerMoment
-                photoSrc={data.photo?.src || '/birthdays/nithya/nithya-06.jpeg'}
-                photoAlt={data.photo?.alt || 'Portrait of Nithya'}
-                hasWebGL={hasWebGL}
-                isMobile={isMobile}
-                reducedMotion={reducedMotion}
-              />
             </motion.article>
           )}
         </AnimatePresence>
